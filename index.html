@@ -1,0 +1,100 @@
+<!-- (c) Jonah G. Ascoli, 2024 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta tags for defining character set and responsive design -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<!-- PyScript CSS for styling -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+<!-- Additional CSS for examples -->
+<link rel="stylesheet" href="./assets/css/examples.css" />
+
+<!-- This script tag loads PyScript -->
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+<!-- Styling for splash screen -->
+<style>
+    #loading { outline: none; border: none; background: transparent }
+</style>
+<script type="module">
+    // Handling splash screen
+    const loading = document.getElementById('loading');
+    addEventListener('py:ready', () => loading.close());
+    loading.showModal();
+</script>
+
+    
+<title>Overlapping Sets</title>
+<style>
+    /* Styling for the body and headings */
+    body {
+        font-family: Arial, sans-serif;
+    }
+    h2 {
+        text-align: center;
+        font-size: 19px; /* Font size for headings */
+    }
+    /* Styling for the container */
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    /* Styling for input fields */
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+    /* Styling for buttons */
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0056b3; /* Darker background color on hover */
+    }
+</style>
+</head>
+<body>
+
+
+<section class="pyscript">
+    <div class="container">
+        <!-- Heading -->
+        <h2>Software accompanying ‘Exponential increase of
+            memory capacity with cell assembly overlap’ by 
+            Jonah G. Ascoli, Giorgio A. Ascoli, and Rebecca F. Goldin
+        </h2>
+        <!-- Input fields for user input -->
+        <label for="numElements">Number of elements:</label>
+        <input id="numElements"><br>
+        <label for="setSize">Size of sets:</label>
+        <input id="setSize"><br>
+        <label for="allowedOverlap">Allowed overlap:</label>
+        <input id="allowedOverlap"><br>
+        <label for="checkSets">Check whether or not the sets are valid? (y/n)</label>
+        <input id="checkSets"><br>
+        <!-- Button to trigger calculation -->
+        <button py-click="calculateSets">Calculate</button>
+    </div>
+    <!-- Container for displaying results -->
+    <div id="result"></div>
+    <!-- PyScript script tag with configuration -->
+    <script type="py" src="./main.py" config="./pyscript.toml"></script>
+</section>
+    
+
+</body>
+</html>
